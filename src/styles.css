@@ -406,7 +406,7 @@ body {
   gap: 0.2rem;
 }
 .windy-city-pin__name {
-  background: #e53935;
+  background: #c62828;
   color: #fff;
   font-size: 0.8125rem;
   font-weight: 700;
@@ -1447,7 +1447,7 @@ input[type="range"]::-moz-range-thumb {
     font-family: var(--mono);
     font-size: 13px;
     font-weight: 500;
-    color: var(--ink-3);
+    color: var(--ink-2);
     letter-spacing: -0.01em;
     white-space: nowrap;
   }
@@ -1489,7 +1489,7 @@ input[type="range"]::-moz-range-thumb {
     font-weight: 700;
     letter-spacing: 0.07em;
     text-transform: uppercase;
-    color: var(--ink-3);
+    color: var(--ink-2);
     margin: 0 0 -8px 2px;
   }
 
