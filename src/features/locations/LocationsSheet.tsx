@@ -224,12 +224,14 @@ export default function LocationsSheet({ open, onClose, refresh, toast }: Locati
           <input
             className="input"
             placeholder={t("ph_name")}
+            aria-label={t("ph_name")}
             value={addName}
             onChange={(e) => setAddName(e.target.value)}
           />
           <input
             className="input"
             placeholder={t("ph_search")}
+            aria-label={t("ph_search")}
             value={addSearch}
             onChange={(e) => onSearchChange(e.target.value)}
           />

@@ -306,7 +306,7 @@ export default function App() {
       {/* workspace: left rail + radar. On desktop (≥900px) .workspace/.sidebar
           become a grid/flex shell; below that they collapse to display:contents
           so the children flow in the original mobile order (set via CSS order). */}
-      <div className="workspace">
+      <main className="workspace">
         <aside className="sidebar">
           <div className="rail-label">{t("loc_title")}</div>
 
@@ -351,7 +351,7 @@ export default function App() {
             fitToken={fitToken}
           />
         )}
-      </div>
+      </main>
 
       <AlertPop state={alertPop} onClose={() => setAlertPop((s) => ({ ...s, show: false }))} />
       <Toast msg={toastState.msg} show={toastState.show} />

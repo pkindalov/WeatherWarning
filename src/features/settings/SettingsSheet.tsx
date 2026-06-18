@@ -63,6 +63,7 @@ export default function SettingsSheet({
           max={65}
           step={5}
           value={threshold}
+          aria-label={t("set_threshold")}
           onChange={(e) => setThreshold(+e.target.value)}
           onPointerUp={() => {
             setSetting("threshold", threshold);
@@ -93,6 +94,7 @@ export default function SettingsSheet({
           max={50}
           step={1}
           value={radius}
+          aria-label={t("set_radius")}
           onChange={(e) => setRadius(+e.target.value)}
           onPointerUp={() => {
             setSetting("radiusKm", radius);
@@ -203,6 +205,7 @@ export default function SettingsSheet({
               max={60}
               step={5}
               value={autoMin}
+              aria-label={t("set_auto")}
               onChange={(e) => setAutoMin(+e.target.value)}
               onPointerUp={() => setSetting("autoRefreshMin", Math.max(5, autoMin))}
               onKeyUp={() => setSetting("autoRefreshMin", Math.max(5, autoMin))}
