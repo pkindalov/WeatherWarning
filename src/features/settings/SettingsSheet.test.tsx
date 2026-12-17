@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import { type ReactNode } from "react";
-import { beforeEach, describe, it, expect, vi } from "vitest";
+import { beforeEach, describe, it, expect, vi, type Mock } from "vitest";
 import SettingsSheet from "./SettingsSheet";
 import { StoreProvider, useStore } from "../../shared/store/StoreContext";
 import { I18nProvider } from "../../shared/i18n/I18nContext";
@@ -25,10 +25,10 @@ function renderSheet(
   overrides: {
     open?: boolean;
     notifPerm?: NotificationPermission | "unsupported";
-    onClose?: ReturnType<typeof vi.fn>;
-    onRefresh?: ReturnType<typeof vi.fn>;
-    onToggleNotify?: ReturnType<typeof vi.fn>;
-    onTest?: ReturnType<typeof vi.fn>;
+    onClose?: Mock<() => void>;
+    onRefresh?: Mock<(fit: boolean) => void>;
+    onToggleNotify?: Mock<(on: boolean) => void>;
+    onTest?: Mock<() => void>;
   } = {},
 ) {
   const onClose = overrides.onClose ?? vi.fn();
