@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useI18n } from "../../shared/i18n/I18nContext";
 import { DEFAULT_RADIUS_COLORS, useStore } from "../../shared/store/StoreContext";
 import * as N from "../alerts/notify";
@@ -17,6 +17,16 @@ function Toggle({ on, onClick }: { on: boolean; onClick: () => void }) {
   return <div className={"toggle" + (on ? " on" : "")} onClick={onClick} />;
 }
 
+function useSyncedState<T>(source: T) {
+  const [value, setValue] = useState(source);
+  const [lastSource, setLastSource] = useState(source);
+  if (source !== lastSource) {
+    setLastSource(source);
+    setValue(source);
+  }
+  return [value, setValue] as const;
+}
+
 export default function SettingsSheet({
   open,
   notifPerm,
@@ -29,13 +39,9 @@ export default function SettingsSheet({
   const { settings, setSetting } = useStore();
 
   // live slider values (commit to the store on release to avoid refresh spam)
-  const [threshold, setThreshold] = useState(settings.threshold);
-  const [radius, setRadius] = useState(settings.radiusKm);
-  const [autoMin, setAutoMin] = useState(settings.autoRefreshMin);
-
-  useEffect(() => setThreshold(settings.threshold), [settings.threshold]);
-  useEffect(() => setRadius(settings.radiusKm), [settings.radiusKm]);
-  useEffect(() => setAutoMin(settings.autoRefreshMin), [settings.autoRefreshMin]);
+  const [threshold, setThreshold] = useSyncedState(settings.threshold);
+  const [radius, setRadius] = useSyncedState(settings.radiusKm);
+  const [autoMin, setAutoMin] = useSyncedState(settings.autoRefreshMin);
 
   const kmUnit = lang === "bg" ? " км" : " km";
 

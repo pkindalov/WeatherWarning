@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useI18n } from "../../shared/i18n/I18nContext";
 import { useStore } from "../../shared/store/StoreContext";
 import { reverseName } from "../../shared/lib/geo";
@@ -75,9 +75,11 @@ export default function LocationsSheet({ open, onClose, refresh, toast }: Locati
   const pickedRef = useRef<{ lat: number; lon: number; label: string } | null>(null);
   const debounceRef = useRef<number | undefined>(undefined);
 
-  useEffect(() => {
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
     if (open) setLocDenied(false);
-  }, [open]);
+  }
 
   function doGeoSearch(q: string) {
     if (!q || q.trim().length < 3) {

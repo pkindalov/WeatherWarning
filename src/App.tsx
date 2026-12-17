@@ -47,7 +47,7 @@ export default function App() {
   const [refreshedAt, setRefreshedAt] = useState<number | null>(null);
   const [frames, setFrames] = useState<RadarFrame[]>([]);
   const [host, setHost] = useState("");
-  const [baseTime, setBaseTime] = useState(Date.now() / 1000);
+  const [baseTime, setBaseTime] = useState(() => Date.now() / 1000);
   const [fitToken, setFitToken] = useState(0);
   const [sheet, setSheet] = useState<"settings" | "locations" | null>(null);
   const [toastState, setToastState] = useState({ msg: "", show: false });
@@ -161,13 +161,15 @@ export default function App() {
 
   /* refs so the once-only boot effect + interval call the latest closures */
   const refreshRef = useRef(refresh);
-  refreshRef.current = refresh;
   const autoDetectRef = useRef(autoDetect);
-  autoDetectRef.current = autoDetect;
   const locationsRef = useRef(locations);
-  locationsRef.current = locations;
   const activeIdRef = useRef(activeId);
-  activeIdRef.current = activeId;
+  useEffect(() => {
+    refreshRef.current = refresh;
+    autoDetectRef.current = autoDetect;
+    locationsRef.current = locations;
+    activeIdRef.current = activeId;
+  });
 
   /* ---- boot (once) ---- */
   useEffect(() => {
