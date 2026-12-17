@@ -2,7 +2,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { type ReactNode } from "react";
 import { beforeEach, describe, it, expect, vi } from "vitest";
 import SettingsSheet from "./SettingsSheet";
-import { StoreProvider } from "../../shared/store/StoreContext";
+import { StoreProvider, useStore } from "../../shared/store/StoreContext";
 import { I18nProvider } from "../../shared/i18n/I18nContext";
 import * as N from "../alerts/notify";
 
@@ -451,5 +451,37 @@ describe("SettingsSheet – test alert button", () => {
     renderSheet();
     fireEvent.click(screen.getByText("Тест"));
     expect(vi.mocked(N.unlockAudio)).toHaveBeenCalled();
+  });
+});
+
+describe("SettingsSheet slider sync", () => {
+  it("follows the store when a setting changes from outside the sheet", () => {
+    function ExternalChange() {
+      const { setSetting } = useStore();
+      return (
+        <button type="button" onClick={() => setSetting("threshold", 55)}>
+          external change
+        </button>
+      );
+    }
+    render(
+      <Wrapper>
+        <ExternalChange />
+        <SettingsSheet
+          open
+          notifPerm="default"
+          onClose={vi.fn()}
+          onRefresh={vi.fn()}
+          onToggleNotify={vi.fn()}
+          onTest={vi.fn()}
+        />
+      </Wrapper>,
+    );
+    const slider = screen.getByLabelText("Праг на опасност") as HTMLInputElement;
+    expect(slider.value).not.toBe("55");
+
+    fireEvent.click(screen.getByText("external change"));
+
+    expect(slider.value).toBe("55");
   });
 });

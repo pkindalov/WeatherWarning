@@ -71,8 +71,6 @@ export default function MapView({
 
   const activeRef = useRef(active);
   const radiusRef = useRef(radiusKm);
-  activeRef.current = active;
-  radiusRef.current = radiusKm;
 
   const [frameIdx, setFrameIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -90,9 +88,14 @@ export default function MapView({
 
   // refs so the (once-attached) picker handlers always read the live frame
   const hostRef = useRef(host);
-  hostRef.current = host;
   const frameRef = useRef<RadarFrame | undefined>(frames[frameIdx]);
-  frameRef.current = frames[frameIdx];
+  const currentFrame = frames[frameIdx];
+  useEffect(() => {
+    activeRef.current = active;
+    radiusRef.current = radiusKm;
+    hostRef.current = host;
+    frameRef.current = currentFrame;
+  });
 
   /* ---- init map once ---- */
   useEffect(() => {
@@ -248,11 +251,16 @@ export default function MapView({
   }, [ready, fitToken]);
 
   /* ---- default to the most recent observed frame when frames load ---- */
-  useEffect(() => {
-    if (!frames.length) return;
-    setFrameIdx(lastPastIndex(frames, baseTime));
-    setPlaying(false);
-  }, [frames, baseTime]);
+  const [syncedFrames, setSyncedFrames] = useState<RadarFrame[] | null>(null);
+  const [syncedBaseTime, setSyncedBaseTime] = useState(baseTime);
+  if (frames !== syncedFrames || baseTime !== syncedBaseTime) {
+    setSyncedFrames(frames);
+    setSyncedBaseTime(baseTime);
+    if (frames.length) {
+      setFrameIdx(lastPastIndex(frames, baseTime));
+      setPlaying(false);
+    }
+  }
 
   /* ---- render the radar overlay for the current frame ---- */
   useEffect(() => {
