@@ -200,13 +200,13 @@ export function createFilteredRadarLayer(urlTemplate: string): L.GridLayer {
       return display;
     },
   });
-  return new (FilteredLayer as any)({
+  return new (FilteredLayer as unknown as new (options: L.GridLayerOptions) => L.GridLayer)({
     tileSize: 256,
     opacity: 0.72,
     maxNativeZoom: 7,
     maxZoom: 19,
     zIndex: 5,
-  }) as L.GridLayer;
+  });
 }
 
 /* ---------- load one tile into a canvas (CORS) ---------- */
