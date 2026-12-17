@@ -392,11 +392,6 @@ body {
   z-index: 9;
   pointer-events: none;
 }
-.windy-cover {
-  position: absolute;
-  inset: 0;
-  z-index: 8;
-}
 .windy-city-pin {
   position: absolute;
   /* sit at the map centre — Windy centres the view on the active city */
