@@ -12,7 +12,7 @@ notification, alarm sound, and vibration. Bulgarian (default) + English.
 ## Architecture
 
 - **Map + radar — [Leaflet](https://leafletjs.com/) + [RainViewer](https://www.rainviewer.com/).**
-  A free CARTO/OpenStreetMap basemap with an animated RainViewer radar overlay.
+  A free Esri Light Gray basemap with an animated RainViewer radar overlay.
   No API key, free to use in production. The app draws its own location pin,
   alert-radius circle, and storm-cell marker on top. See
   [src/components/MapView.tsx](src/components/MapView.tsx).
@@ -42,7 +42,7 @@ It's a static Vite app, so Vercel works out of the box:
 - **Output directory:** `dist`
 
 Vercel auto-detects Vite; just import the repo. All map/radar/geocoding
-services used (RainViewer, CARTO, OpenStreetMap/Nominatim) are free and need no
+services used (RainViewer, Esri, OpenStreetMap/Nominatim) are free and need no
 keys.
 
 ## Scripts
