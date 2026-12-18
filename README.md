@@ -14,7 +14,10 @@ notification, alarm sound, and vibration. Bulgarian (default) + English.
 - **Map + radar — [Leaflet](https://leafletjs.com/) + [RainViewer](https://www.rainviewer.com/).**
   A free Esri Light Gray basemap with an animated RainViewer radar overlay.
   No API key needed. Esri's public tile server is meant for light use and has
-  no uptime promise, so swap providers if traffic grows. The app draws its own location pin,
+  no uptime promise. If the basemap goes blank or the app gets real public
+  traffic, move to [OpenFreeMap](https://openfreemap.org/) (free, no key, but
+  vector tiles, so it needs `maplibre-gl-leaflet`) or a free MapTiler account
+  (needs a key). The app draws its own location pin,
   alert-radius circle, and storm-cell marker on top. See
   [src/features/map/MapView.tsx](src/features/map/MapView.tsx).
 - **Warning analysis — RainViewer tile sampling.** The dBZ math that powers the
