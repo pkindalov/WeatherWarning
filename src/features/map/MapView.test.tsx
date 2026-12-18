@@ -1,6 +1,7 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import { type ReactNode } from "react";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
+import L from "leaflet";
 import MapView from "./MapView";
 import { StoreProvider } from "../../shared/store/StoreContext";
 import { I18nProvider } from "../../shared/i18n/I18nContext";
@@ -79,5 +80,21 @@ describe("MapView frame selection", () => {
     updateFrames(frames, frames[2].time);
 
     expect(scrubber().value).toBe("4");
+  });
+});
+
+describe("MapView basemap", () => {
+  it("loads Esri Light Gray base and reference tiles capped at their native zoom", () => {
+    const tileLayerSpy = vi.spyOn(L, "tileLayer");
+    renderMap(buildFrames(1), FIRST_FRAME_TIME);
+
+    const esriCalls = tileLayerSpy.mock.calls.filter(([url]) => url.includes("server.arcgisonline.com"));
+    tileLayerSpy.mockRestore();
+
+    expect(esriCalls.map(([url]) => url)).toEqual([
+      expect.stringContaining("World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"),
+      expect.stringContaining("World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}"),
+    ]);
+    esriCalls.forEach(([, options]) => expect(options?.maxNativeZoom).toBe(16));
   });
 });

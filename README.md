@@ -12,17 +12,21 @@ notification, alarm sound, and vibration. Bulgarian (default) + English.
 ## Architecture
 
 - **Map + radar — [Leaflet](https://leafletjs.com/) + [RainViewer](https://www.rainviewer.com/).**
-  A free CARTO/OpenStreetMap basemap with an animated RainViewer radar overlay.
-  No API key, free to use in production. The app draws its own location pin,
+  A free Esri Light Gray basemap with an animated RainViewer radar overlay.
+  No API key needed. Esri's public tile server is meant for light use and has
+  no uptime promise. If the basemap goes blank or the app gets real public
+  traffic, move to [OpenFreeMap](https://openfreemap.org/) (free, no key, but
+  vector tiles, so it needs `maplibre-gl-leaflet`) or a free MapTiler account
+  (needs a key). The app draws its own location pin,
   alert-radius circle, and storm-cell marker on top. See
-  [src/components/MapView.tsx](src/components/MapView.tsx).
+  [src/features/map/MapView.tsx](src/features/map/MapView.tsx).
 - **Warning analysis — RainViewer tile sampling.** The dBZ math that powers the
   alerts (overhead value, nearest cell, trend, ETA) samples RainViewer radar
-  tiles pixel-by-pixel. See [src/lib/radar.ts](src/lib/radar.ts).
+  tiles pixel-by-pixel. See [src/features/radar/radar.ts](src/features/radar/radar.ts).
 
-Other pieces: [src/lib/core.ts](src/lib/core.ts) (geo + colour→dBZ math),
-[src/lib/notify.ts](src/lib/notify.ts) (notifications/sound/vibration/SW),
-[src/i18n/](src/i18n/) (translations), [src/store/](src/store/)
+Other pieces: [src/features/radar/core.ts](src/features/radar/core.ts) (geo + colour→dBZ math),
+[src/features/alerts/notify.ts](src/features/alerts/notify.ts) (notifications/sound/vibration/SW),
+[src/shared/i18n/](src/shared/i18n/) (translations), [src/shared/store/](src/shared/store/)
 (localStorage-backed settings + locations).
 
 ## Setup
@@ -42,7 +46,7 @@ It's a static Vite app, so Vercel works out of the box:
 - **Output directory:** `dist`
 
 Vercel auto-detects Vite; just import the repo. All map/radar/geocoding
-services used (RainViewer, CARTO, OpenStreetMap/Nominatim) are free and need no
+services used (RainViewer, Esri, OpenStreetMap/Nominatim) are free and need no
 keys.
 
 ## Scripts

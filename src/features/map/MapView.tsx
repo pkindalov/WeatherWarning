@@ -13,6 +13,10 @@ import { radarTileTemplate, samplePointDbz, createFilteredRadarLayer } from "../
 import { lastPastIndex, nowMarkerPercent } from "./playback";
 import type { Level, NearestCell, RadarFrame, SavedLocation } from "../../shared/types";
 
+// shortcut: Esri's keyless tile server has no uptime promise; if tiles go blank or traffic grows, see README "Map + radar".
+const ESRI_LIGHT_GRAY_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas";
+const ESRI_MAX_NATIVE_ZOOM = 16; // Esri Light Gray has no tiles beyond this; Leaflet upscales the last level
+
 interface MapViewProps {
   active: SavedLocation | null;
   radiusKm: number;
@@ -113,19 +117,19 @@ export default function MapView({
 
     // Base map without text so the radar overlay can sit between the terrain
     // and the place names.
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png", {
-      subdomains: "abcd",
+    L.tileLayer(`${ESRI_LIGHT_GRAY_URL}/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}`, {
       maxZoom: 19,
-      attribution: "&copy; OpenStreetMap, &copy; CARTO · radar &copy; RainViewer",
+      maxNativeZoom: ESRI_MAX_NATIVE_ZOOM,
+      attribution: "Tiles &copy; Esri, HERE, Garmin, OpenStreetMap contributors · radar &copy; RainViewer",
     }).addTo(map);
 
     radarLayerRef.current = L.layerGroup().addTo(map);
 
     // Place names painted on top of the radar so town/village labels stay
     // readable instead of being washed out by the cloud overlay.
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png", {
-      subdomains: "abcd",
+    L.tileLayer(`${ESRI_LIGHT_GRAY_URL}/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}`, {
       maxZoom: 19,
+      maxNativeZoom: ESRI_MAX_NATIVE_ZOOM,
       zIndex: 10,
     }).addTo(map);
 
