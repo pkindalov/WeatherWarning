@@ -14,7 +14,7 @@ import { lastPastIndex, nowMarkerPercent } from "./playback";
 import type { Level, NearestCell, RadarFrame, SavedLocation } from "../../shared/types";
 
 // shortcut: Esri's keyless tile server has no uptime promise; if tiles go blank or traffic grows, see README "Map + radar".
-const ESRI_LIGHT_GRAY_URL ="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas";
+const ESRI_LIGHT_GRAY_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas";
 const ESRI_MAX_NATIVE_ZOOM = 16; // Esri Light Gray has no tiles beyond this; Leaflet upscales the last level
 
 interface MapViewProps {
