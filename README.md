@@ -22,11 +22,11 @@ notification, alarm sound, and vibration. Bulgarian (default) + English.
   [src/features/map/MapView.tsx](src/features/map/MapView.tsx).
 - **Warning analysis — RainViewer tile sampling.** The dBZ math that powers the
   alerts (overhead value, nearest cell, trend, ETA) samples RainViewer radar
-  tiles pixel-by-pixel. See [src/lib/radar.ts](src/lib/radar.ts).
+  tiles pixel-by-pixel. See [src/features/radar/radar.ts](src/features/radar/radar.ts).
 
-Other pieces: [src/lib/core.ts](src/lib/core.ts) (geo + colour→dBZ math),
-[src/lib/notify.ts](src/lib/notify.ts) (notifications/sound/vibration/SW),
-[src/i18n/](src/i18n/) (translations), [src/store/](src/store/)
+Other pieces: [src/features/radar/core.ts](src/features/radar/core.ts) (geo + colour→dBZ math),
+[src/features/alerts/notify.ts](src/features/alerts/notify.ts) (notifications/sound/vibration/SW),
+[src/shared/i18n/](src/shared/i18n/) (translations), [src/shared/store/](src/shared/store/)
 (localStorage-backed settings + locations).
 
 ## Setup
